@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>SECRET LAB: ZOMBIE OUTBREAK – POLYNOMIAL DEFENSE</title>
+<meta name="claude:search" content="Game edukasi Tower Defense bertema laboratorium rahasia dan wabah zombie untuk belajar suku banyak (polinomial) kelas XII: Teorema Sisa, Teorema Faktor, dan akar-akar persamaan. Pemain menjawab soal untuk mendapat energi, membangun tower laser, freeze, plasma, dan research. Tampilan gelap futuristik dengan HUD neon hijau, merah, dan biru; ada materi, latihan 15 soal, refleksi, dan leaderboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--g:#39ff88;--r:#ff2e4d;--b:#27c4ff;--bg:#04070a;--p:#0b141b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#123325,var(--bg) 65%);color:#d6ffe6;font:15px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+#alarm{display:none;position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 140px #ff0022;animation:al .8s infinite alternate;z-index:40}
+body.low #alarm{display:block}@keyframes al{from{opacity:.1}to{opacity:.7}}
+.scr{display:none;max-width:980px;margin:0 auto;padding:14px}.scr.on{display:block}
+.title{text-align:center;font-weight:900;font-size:clamp(22px,5.5vw,42px);line-height:1.15;color:var(--g);text-shadow:0 0 16px var(--g);letter-spacing:.06em;margin:10px 0}
+.title small{display:block;font-size:.5em;color:var(--b);text-shadow:0 0 10px var(--b);letter-spacing:.25em}.red{color:var(--r);text-shadow:0 0 14px var(--r)}
+.card{background:var(--p);border:1px solid #1c3a2b;border-radius:12px;padding:14px;margin:10px 0}
+.btn{background:#0a2a1a;color:var(--g);border:1px solid var(--g);padding:11px 14px;border-radius:8px;font:700 14px system-ui;cursor:pointer;box-shadow:0 0 10px #39ff8840;margin:3px}
+.btn:hover{background:#14442c}.btn.r{color:var(--r);border-color:var(--r);background:#2a0a10;box-shadow:0 0 10px #ff2e4d40}.btn.b{color:var(--b);border-color:var(--b);background:#08202c;box-shadow:0 0 10px #27c4ff40}
+input,textarea{width:100%;background:#050c10;border:1px solid #1f4a38;color:#e6fff0;border-radius:8px;padding:11px;margin:5px 0;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.grid .btn{padding:16px;font-size:16px}
+.pb{height:10px;background:#12231b;border-radius:6px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--g))}
+.hud{display:flex;flex-wrap:wrap;gap:6px 14px;font:700 13px ui-monospace,Consolas,monospace;color:var(--b)}.hud b{color:var(--g)}
+.hb{position:relative;height:16px;background:#2a0a10;border:1px solid var(--r);border-radius:8px;margin:6px 0;overflow:hidden}.hb i{display:block;height:100%;width:100%;transition:width .2s}.hb em{position:absolute;inset:0;text-align:center;font:700 11px/16px ui-monospace,monospace;color:#fff;font-style:normal}
+.nova{background:#08202c;border-left:4px solid var(--b);padding:6px 10px;border-radius:6px;font-size:13px;margin:6px 0;min-height:36px}
+#cv{display:block;width:100%;height:auto;border:2px solid var(--g);border-radius:10px;box-shadow:0 0 18px #39ff8855;touch-action:manipulation}
+#tb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#tb button{flex:1 1 80px;background:#0a1a14;color:#d6ffe6;border:2px solid #2a5a44;border-radius:8px;padding:8px 4px;font:600 13px system-ui;cursor:pointer}
+#tb button.sel{border-color:var(--g);box-shadow:0 0 12px var(--g)}#tb button.dis{opacity:.45}
+.md{display:none;position:fixed;inset:0;background:#000c;z-index:50;align-items:center;justify-content:center;padding:12px;overflow:auto}.md.on{display:flex}.md .card{max-width:620px;width:100%;max-height:92vh;overflow:auto;border-color:var(--g)}
+.opt{display:block;width:100%;text-align:left;background:#07151b;color:#e6fff0;border:1px solid #27c4ff88;border-radius:8px;padding:11px;margin:6px 0;font:inherit;cursor:pointer}
+.opt.ok{background:#0d4025;border-color:var(--g)}.opt.no{background:#4a0f1a;border-color:var(--r)}.opt.dim{opacity:.5}
+.qt{font-size:17px;font-weight:600;margin:8px 0}.hd{font-size:12px;color:var(--b)}.ex{white-space:pre-line;margin-top:8px;background:#06120d;border-radius:8px;padding:8px}
+.fm{background:#06200f;border:1px dashed var(--g);padding:10px;border-radius:8px;text-align:center;color:var(--g);font-weight:700;margin:8px 0}
+.row{display:flex;flex-wrap:wrap}h2,h3,h4{color:var(--g);margin:8px 0}
+</style></head><body><div id="alarm"></div>
+<section id="reg" class="scr on"><div class="title">SECRET LAB<br><span class="red">ZOMBIE OUTBREAK</span><small>POLYNOMIAL DEFENSE</small></div>
+<div class="card"><p>🧪 <b>Dr. Nova:</b> Selamat datang, ilmuwan muda! Isi identitasmu sebelum memasuki laboratorium.</p>
+<input id="nm" placeholder="Nama pemain *" maxlength="30"><input id="kl" placeholder="Kelas * (contoh: XII IPA 1)" maxlength="15"><input id="ab" placeholder="Nomor absen (opsional)" inputmode="numeric" maxlength="3">
+<button class="btn" onclick="reg()">MASUK LABORATORIUM ▶</button><p id="rerr" class="red"></p></div></section>
+<section id="menu" class="scr"><div class="title">SECRET LAB<br><span class="red">ZOMBIE OUTBREAK</span><small>POLYNOMIAL DEFENSE</small></div>
+<div class="card">👤 <b id="who"></b><div class="pb"><i id="pbar"></i></div><small id="ptxt"></small></div>
+<div class="grid"><button class="btn" onclick="go('start')">▶ MULAI GAME</button><button class="btn b" onclick="go('materi')">📚 MATERI</button><button class="btn b" onclick="go('sim')">📝 LATIHAN SOAL</button><button class="btn b" onclick="go('refl')">💭 REFLEKSI</button><button class="btn" onclick="show('how')">❓ CARA BERMAIN</button><button class="btn r" onclick="go('lb')">🏆 LEADERBOARD</button></div></section>
+<section id="how" class="scr"><h2>CARA BERMAIN</h2><div class="card"><p>🧪 <b>Dr. Nova:</b> Zombie (<b>Zed</b>, <b>Mutant X</b>, dan boss <b>Bio Titan</b>) menyerbu inti lab lewat jalur neon.</p>
+<p>1️⃣ Sebelum tiap wave, jawab 1 soal. Benar: <b>+60 Energy</b>. Salah: <b>+3 zombie</b> ekstra menyerbu.<br>2️⃣ Pilih tower di bawah peta, lalu ketuk lingkaran pad untuk membangun.<br>3️⃣ Ketuk tower untuk <b>upgrade</b> (maks Lv3) atau jual.<br>4️⃣ Tombol 💡 SOAL ENERGI: soal tambahan (+40 Energy, salah −5% Health). Ada jeda 15 detik.<br>5️⃣ Zombie yang sampai inti mengurangi Health Base. Bertahanlah 5 wave di tiap level, 3 level.</p>
+<p><b>⚡ Laser</b> tembakan cepat • <b>❄️ Freeze</b> memperlambat • <b>🔥 Plasma</b> damage besar area • <b>🔬 Research</b> bonus Energy.</p></div><button class="btn b" onclick="show('menu')">⬅ MENU</button></section>
+<section id="materi" class="scr"><h2>DATABASE PENELITIAN</h2><div class="row"><button class="btn b" onclick="tab('k')">Konsep</button><button class="btn b" onclick="tab('s')">Teorema Sisa</button><button class="btn b" onclick="tab('f')">Teorema Faktor</button><button class="btn b" onclick="tab('a')">Akar-Akar</button></div><div class="card" id="mt"></div><button class="btn b" onclick="show('menu')">⬅ MENU</button></section>
+<section id="sim" class="scr"><h2>SIMULASI PENELITIAN</h2><div class="card" id="simq"></div><button class="btn b" onclick="show('menu')">⬅ MENU</button></section>
+<section id="refl" class="scr"><h2>REFLEKSI PEMBELAJARAN</h2><div class="card" id="rf"></div><button class="btn b" onclick="show('menu')">⬅ MENU</button></section>
+<section id="lb" class="scr"><h2>🏆 LEADERBOARD LOKAL</h2><div class="card" id="lbl"></div><button class="btn b" onclick="show('menu')">⬅ MENU</button></section>
+<section id="end" class="scr"></section>
+<section id="game" class="scr"><div class="hud"><span>👤 <b id="hn"></b></span><span>LEVEL <b id="hl"></b></span><span>WAVE <b id="hw"></b>/5</span><span>🧟 <b id="hz"></b></span><span>⚡ <b id="he"></b></span><span>★ <b id="hs"></b></span></div>
+<div class="hb"><i id="hbar"></i><em id="htx"></em></div><div id="nv" class="nova"></div>
+<canvas id="cv" width="960" height="540"></canvas><div id="tb"></div><div id="info" class="card"></div>
+<div class="row"><button class="btn b" id="eq">💡 SOAL ENERGI</button><button class="btn" id="pz">⏸ JEDA</button><button class="btn" id="sn">🔊 SUARA</button><button class="btn r" id="qt">MENU</button></div></section>
+<div class="md" id="md"><div class="card" id="mc"></div></div>
+<script>
+const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let me={},P=LS('slp')||{m:0,s:0,g:0,r:0},LB=LS('slb')||[],G=null,snd=true,raf=0,AC=null,vis=new Set(),uid=0;
+function sfx(t){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let o=AC.createOscillator(),g=AC.createGain(),m={ok:[660,.15,'sine'],bad:[140,.3,'sawtooth'],laser:[900,.05,'square'],boom:[80,.2,'sawtooth'],frz:[500,.08,'triangle'],hit:[110,.25,'square']}[t]||[400,.1,'sine'];o.type=m[2];o.frequency.value=m[0];g.gain.value=.04;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+m[1]);o.stop(AC.currentTime+m[1])}catch(e){}}
+/* ---------- generator soal ---------- */
+const sup=['','','²','³','⁴'],N=(a,x=[])=>[...x,a+1,a-1,a+2,a-2,a+3,a-3,a+4];
+function fmt(c){let n=c.length-1,s='';c.forEach((v,i)=>{if(!v)return;let p=n-i,a=Math.abs(v),t=(a==1&&p>0?'':a)+(p?'x'+sup[p]:'');s+=s?(v<0?' − ':' + ')+t:(v<0?'−':'')+t});return s}
+const lin=k=>k>0?`(x − ${k})`:k<0?`(x + ${-k})`:'x',ev=(c,k)=>c.reduce((s,v)=>s*k+v,0),pr=v=>v<0?`(${v})`:v,sg=v=>v<0?`− ${-v}`:`+ ${v}`;
+const evStr=(c,k)=>{let n=c.length-1;return c.map((v,i)=>pr(v*k**(n-i))).join(' + ')};
+const poly=rs=>rs.reduce((c,r)=>{let n=[...c,0];for(let i=c.length;i>0;i--)n[i]-=r*c[i-1];return n},[1]);
+function mk(t,a,w,e){a=String(a);let ws=[...new Set(w.map(String))].filter(x=>x!==a).slice(0,4),o=sh([a,...ws]);return{t,o,a:o.indexOf(a),e}}
+const RT=[-4,-3,-2,-1,1,2,3,4];
+function qSisa(d){let deg=d<2?2:d<4?3:4,c=[R(1,3)];for(let i=0;i<deg;i++)c.push(R(-6,6));let k=d<3?R(1,3):pick([-3,-2,-1,1,2,3]),r=ev(c,k);
+return mk(`Sisa pembagian f(x) = ${fmt(c)} oleh ${lin(k)} adalah …`,r,N(r,[ev(c,-k),-r]),`Teorema Sisa: sisa = f(${k}).\nf(${k}) = ${evStr(c,k)} = ${r}.\nJadi sisanya ${r}.`)}
+function qFaktor(d){
+if(d<3){let rs=sh([-4,-3,-2,-1,1,2,3,4,5]).slice(0,d<2?2:3),c=poly(rs),r=pick(rs),ws=sh([-5,-4,-3,-2,-1,1,2,3,4,5,6]).filter(k=>ev(c,k)!=0).slice(0,4);
+return mk(`Manakah yang merupakan faktor dari f(x) = ${fmt(c)} ?`,lin(r),ws.map(lin),`Teorema Faktor: ${lin(r)} faktor jika f(${r}) = 0.\nf(${r}) = ${evStr(c,r)} = 0 ✓\nPilihan lain menghasilkan f(a) ≠ 0.`)}
+if(d==3){let k=pick([1,2,3,-1,-2]),p=R(-5,5),q=pick([-4,-3,-2,-1,1,2,3,4]),s=-(k**3+p*k*k+q*k);
+return mk(`Jika ${lin(k)} adalah faktor dari f(x) = x³ + px² ${sg(q)}x ${sg(s)}, nilai p adalah …`,p,N(p,[-p]),`Karena faktor, f(${k}) = 0.\n(${k})³ + p(${k})² + ${pr(q)}(${k}) + ${pr(s)} = 0\n${k**3} + ${k*k}p + ${q*k} + ${s} = 0\n${k*k}p = ${k*k*p} → p = ${p}`)}
+let rs=sh(RT).slice(0,3),[r1,r2,r3]=rs,[,P,Q,S]=poly(rs);
+return mk(`Jika ${lin(r1)} dan ${lin(r2)} adalah faktor dari f(x) = x³ + px² + qx ${sg(S)}, nilai p + q adalah …`,P+Q,N(P+Q,[P-Q,Q-P,-(P+Q)]),`Akar-akar: ${r1} dan ${r2}. Hasil kali tiga akar = −(${S}) = ${-S} → akar ketiga = ${r3}.\np = −(jumlah akar) = ${P}\nq = jumlah hasil kali dua akar = ${Q}\np + q = ${P+Q}`)}
+const f2=(x,y)=>[x,y].sort((m,n)=>m-n).join(' dan ');
+function qAkar(d){
+if(d==0){let[a,b]=sh([-5,-4,-3,-2,-1,1,2,3,4,5]).slice(0,2),c=poly([a,b]);
+return mk(`Akar-akar persamaan ${fmt(c)} = 0 adalah …`,f2(a,b),[f2(-a,-b),f2(a,-b),f2(-a,b),f2(a+1,b),f2(a,b+1),f2(a-1,b),f2(a,b-1),f2(a+2,b)],`Faktorkan: ${lin(a)}${lin(b)} = 0\nx = ${a} atau x = ${b}.`)}
+if(d==1){let[a,b]=sh([-4,-3,-2,-1,1,2,3,4]).slice(0,2),m=R(2,3),c=poly([a,b]).map(v=>v*m);
+return mk(`Hasil kali akar-akar persamaan ${fmt(c)} = 0 adalah …`,a*b,N(a*b,[-a*b,c[2],a+b]),`Untuk ax² + bx + c = 0: x₁·x₂ = c/a.\nx₁·x₂ = ${c[2]}/${m} = ${a*b}.`)}
+let rs=sh(RT).slice(0,3),c=poly(rs),[,P,Q,S]=c,srt=[...rs].sort((a,b)=>a-b);
+if(d==2)return mk(`Akar terbesar dari ${fmt(c)} = 0 adalah …`,srt[2],N(srt[2],[srt[0],srt[1],-srt[2]]),`Coba pembagi konstanta ${S}: f(${srt[0]}) = ${evStr(c,srt[0])} = 0, jadi ${lin(srt[0])} faktor.\nFaktorisasi: ${srt.map(lin).join('')} = 0\nAkar: ${srt.join(', ')}. Terbesar = ${srt[2]}.`);
+if(d==3)return mk(`Jika x₁, x₂, x₃ akar-akar ${fmt(c)} = 0, nilai x₁² + x₂² + x₃² adalah …`,P*P-2*Q,N(P*P-2*Q,[P*P+2*Q,P*P,-2*Q]),`x₁+x₂+x₃ = −b/a = ${-P}\nx₁x₂+x₁x₃+x₂x₃ = c/a = ${Q}\nx₁²+x₂²+x₃² = (${-P})² − 2(${Q}) = ${P*P-2*Q}.`);
+let a=1-P+Q-S;return mk(`Jika x₁, x₂, x₃ akar-akar ${fmt(c)} = 0, nilai (x₁ + 1)(x₂ + 1)(x₃ + 1) adalah …`,a,N(a,[Q-S,-S,1-P]),`Jabarkan: x₁x₂x₃ + (x₁x₂+x₁x₃+x₂x₃) + (x₁+x₂+x₃) + 1\n= ${-S} + ${pr(Q)} + ${pr(-P)} + 1 = ${a}.`)}
+const GQ=[[qSisa,[0,0,1,1,2]],[qFaktor,[0,1,2,2,3]],[qAkar,[0,1,2,3,4]]],TIP=['Ingat: sisa pembagian oleh (x − a) adalah f(a).','Ingat: (x − a) faktor jika f(a) = 0.','Ingat: akar adalah x dengan f(x) = 0; manfaatkan faktorisasi dan rumus jumlah/hasil kali akar.'];
+function rq(el,q,head,cb,nl){el.innerHTML=`<div class=hd>${head}</div><div class=qt>${q.t}</div>`+q.o.map((o,i)=>`<button class="opt" data-i="${i}"><b>${'ABCDE'[i]}.</b> ${o}</button>`).join('')+'<div class=ex style="display:none"></div>';let done=0;
+el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=1;let i=+b.dataset.i,ok=i==q.a;el.querySelectorAll('.opt').forEach((x,j)=>x.classList.add(j==q.a?'ok':j==i?'no':'dim'));sfx(ok?'ok':'bad');
+let ex=el.querySelector('.ex');ex.style.display='block';ex.innerHTML=`<b>${ok?'✅ BENAR!':'❌ BELUM TEPAT'}</b>\n${q.e}\n`;let n=document.createElement('button');n.className='btn';n.textContent=nl||'LANJUT ▶';n.onclick=()=>cb(ok);ex.appendChild(n)})}
+/* ---------- navigasi ---------- */
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');if(id!='game'){G=null;cancelAnimationFrame(raf);hm();document.body.classList.remove('low')}if(id=='menu')prog();window.scrollTo(0,0)}
+const modal=h=>{$('#mc').innerHTML=h;$('#md').classList.add('on')},hm=()=>$('#md').classList.remove('on');
+function reg(){let n=$('#nm').value.trim(),k=$('#kl').value.trim();if(!n||!k){$('#rerr').textContent='Nama dan kelas wajib diisi.';return}me={n,k,a:$('#ab').value.trim()};$('#who').textContent=`${n} • ${k}${me.a?' • No. '+me.a:''}`;$('#hn').textContent=n;show('menu')}
+function prog(){let p=Math.round((P.m+P.s+(P.g||0)/3+P.r)*25);$('#pbar').style.width=p+'%';$('#ptxt').textContent=`Progres belajar ${p}% — Materi ${P.m?'✔':'✘'} • Latihan ${P.s?'✔':'✘'} • Level ${P.g||0}/3 • Refleksi ${P.r?'✔':'✘'}`}
+function go(x){({start:newGame,materi:()=>{show('materi');tab('k')},sim:startSim,refl:openRefl,lb:openLb})[x]()}
+const M={k:`<h3>Konsep Dasar Suku Banyak</h3><p>Suku banyak (polinomial) berbentuk <b>f(x) = aₙxⁿ + … + a₁x + a₀</b> dengan aₙ ≠ 0. n adalah <b>derajat</b>, aᵢ adalah <b>koefisien</b>, a₀ adalah <b>suku tetap</b>.</p><p>Contoh: f(x) = 2x³ − 5x² + x − 7 berderajat 3, koefisien x³ adalah 2, suku tetapnya −7.</p><p>Nilai f(k) didapat dengan mengganti x dengan k.</p>`,
+s:`<h3>A. Teorema Sisa</h3><div class=fm>f(x) dibagi (x − a) → sisa = f(a)</div><p>Jika dibagi (ax − b), sisanya f(b/a). Tak perlu pembagian panjang, cukup substitusi.</p><h4>Contoh</h4><p>f(x) = x² + 3x + 2 dibagi (x − 2).<br>f(2) = 2² + 3(2) + 2 = 4 + 6 + 2 = 12<br>Jadi sisanya <b>12</b>.</p>`,
+f:`<h3>B. Teorema Faktor</h3><div class=fm>f(a) = 0 ⇔ (x − a) faktor dari f(x)</div><p>Faktor adalah pembagi yang sisanya nol. Untuk mencari kandidat a, coba pembagi dari suku tetap.</p><h4>Contoh</h4><p>Apakah (x − 2) faktor dari f(x) = x² − 5x + 6?<br>f(2) = 4 − 10 + 6 = 0<br>Karena f(2) = 0, maka (x − 2) <b>merupakan faktor</b>.</p>`,
+a:`<h3>C. Akar-Akar Persamaan Suku Banyak</h3><div class=fm>Akar = nilai x yang membuat f(x) = 0</div><p>Faktor (x − a) ↔ akar x = a.<br>Kuadrat ax²+bx+c: x₁+x₂ = −b/a, x₁x₂ = c/a.<br>Kubik ax³+bx²+cx+d: Σx = −b/a, Σxᵢxⱼ = c/a, x₁x₂x₃ = −d/a.</p><h4>Contoh</h4><p>Tentukan akar x² − 5x + 6 = 0.<br>(x − 2)(x − 3) = 0 → x = 2 atau x = 3.<br>Jadi akarnya <b>2 dan 3</b>.</p>`};
+function tab(k){$('#mt').innerHTML=M[k];vis.add(k);if(vis.size==4&&!P.m){P.m=1;LS('slp',P)}}
+let SQ,si,sc,sct;
+function startSim(){SQ=[];[qSisa,qFaktor,qAkar].forEach(f=>{for(let d=0;d<5;d++)SQ.push(f(d))});si=0;sc=0;sct=[0,0,0];show('sim');simQ()}
+function simQ(){if(si>=15)return simEnd();let t=si/5|0;rq($('#simq'),SQ[si],`Soal ${si+1}/15 • ${['Teorema Sisa','Teorema Faktor','Akar-Akar'][t]} • ${['Mudah','Mudah','Menengah','Sulit','Sulit'][si%5]}`,ok=>{if(ok){sc++;sct[t]++}si++;simQ()},si==14?'LIHAT HASIL ▶':'SOAL BERIKUTNYA ▶')}
+function simEnd(){let p=Math.round(sc/15*100);P.s=1;LS('slp',P);$('#simq').innerHTML=`<h2>HASIL SIMULASI</h2><p>Skor: <b>${sc}/15</b> • Nilai akhir: <b>${p}%</b></p><p>Teorema Sisa ${sct[0]}/5 • Teorema Faktor ${sct[1]}/5 • Akar-Akar ${sct[2]}/5</p><p>🧪 ${p>=80?'Hebat! Kamu siap menghadapi Bio Titan.':p>=60?'Cukup baik. Pelajari lagi materi yang masih salah.':'Buka DATABASE PENELITIAN lalu coba lagi, ya.'}</p><button class="btn" onclick="startSim()">ULANGI (SOAL BARU)</button><button class="btn b" onclick="go('materi')">BACA MATERI</button>`}
+const RQ=['Apa yang kamu pahami tentang Teorema Sisa?','Bagaimana cara menentukan faktor dari suatu polinomial?','Apa hubungan antara faktor dan akar-akar persamaan suku banyak?','Materi apa yang paling sulit kamu pahami?','Apa manfaat permainan ini dalam membantu memahami matematika?'];
+function openRefl(){let s=LS('slr')||[];$('#rf').innerHTML=RQ.map((q,i)=>`<b>${i+1}. ${q}</b><textarea rows=3 id="r${i}">${(s[i]||'').replace(/</g,'&lt;')}</textarea>`).join('')+'<button class="btn" onclick="saveR()">SIMPAN REFLEKSI</button> <span id="rm"></span>';show('refl')}
+function saveR(){LS('slr',RQ.map((q,i)=>$('#r'+i).value));P.r=1;LS('slp',P);$('#rm').textContent='✅ Refleksi tersimpan!'}
+function openLb(){$('#lbl').innerHTML=LB.length?LB.map((e,i)=>`<p>${['🥇','🥈','🥉'][i]||i+1+'.'} <b>${e.n.replace(/</g,'&lt;')}</b> (${e.k.replace(/</g,'&lt;')}) — <b>${e.s}</b> <small>${e.d}</small></p>`).join(''):'Belum ada skor. Selesaikan atau mainkan game dulu!';show('lb')}
+/* ---------- game ---------- */
+const W=960,H=540,cv=$('#cv'),cx=cv.getContext('2d'),PATH=[[-20,110],[250,110],[250,420],[520,420],[520,200],[780,200],[780,330],[905,330]],
+PADS=[[150,200],[150,340],[360,200],[360,320],[390,490],[620,330],[640,110],[420,110],[880,220],[700,420]],
+TT={laser:{n:'Laser',i:'⚡',c:50,r:120,d:8,cd:.35,col:'#39ff88',ds:'Laser: tembakan cepat, damage kecil.'},freeze:{n:'Freeze',i:'❄️',c:60,r:110,d:2,cd:.9,col:'#27c4ff',ds:'Freeze: memperlambat zombie di area.'},plasma:{n:'Plasma',i:'🔥',c:100,r:140,d:45,cd:1.7,col:'#ff5a2e',ds:'Plasma: damage besar dengan ledakan area.'},res:{n:'Research',i:'🔬',c:70,r:0,d:0,cd:4,col:'#ffd93a',ds:'Research: +Energy otomatis tiap 4 detik.'}},
+ZT={zed:{hp:40,sp:38,dm:5,sz:13,col:'#6fcf5a',rw:5},mut:{hp:130,sp:30,dm:10,sz:18,col:'#b06aff',rw:10},boss:{hp:900,sp:20,dm:35,sz:32,col:'#ff3355',rw:60}},
+LV=[{n:'Laboratory Entrance',sp:1,hp:1,ac:'#39ff88',s:'Alarm menyala! Zed mulai masuk lewat pintu depan. Jawab soal Teorema Sisa, bangun tower, dan tahan mereka.'},{n:'Virus Research Room',sp:1.4,hp:1.7,ac:'#27c4ff',s:'Virus bermutasi: zombie lebih cepat dan Mutant X muncul. Kuasai Teorema Faktor!'},{n:'Nuclear Core Laboratory',sp:1.6,hp:2.6,ac:'#ff5a2e',s:'Ini inti reaktor. Bio Titan menunggu di wave terakhir. Gunakan akar-akar suku banyak untuk bertahan!'}];
+const SEG=[];let LEN=0;for(let i=1;i<PATH.length;i++){let a=PATH[i-1],b=PATH[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);SEG.push([a,b,l,LEN,Math.atan2(b[1]-a[1],b[0]-a[0])]);LEN+=l}
+function pos(d){for(let s of SEG)if(d<=s[3]+s[2]){let f=(d-s[3])/s[2];return[s[0][0]+(s[1][0]-s[0][0])*f,s[0][1]+(s[1][1]-s[0][1])*f,s[4]]}let s=SEG[SEG.length-1];return[s[1][0],s[1][1],s[4]]}
+const BG=[];function mkbg(L){let c=document.createElement('canvas');c.width=W;c.height=H;let g=c.getContext('2d'),ac=LV[L].ac;g.fillStyle='#070b10';g.fillRect(0,0,W,H);g.strokeStyle='#ffffff0c';for(let x=0;x<W;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+for(let i=0;i<9;i++)for(let y of[8,H-58]){let x=50+i*105;g.strokeStyle=ac;g.lineWidth=2;g.fillStyle=ac+'22';g.fillRect(x,y,34,48);g.strokeRect(x,y,34,48);g.fillStyle=ac+'77';g.beginPath();g.arc(x+17,y+26,8,0,7);g.fill();g.fillRect(x+13,y+32,8,12);g.fillStyle='#f23';g.fillRect(x+19,y+22,3,3)}
+g.lineCap=g.lineJoin='round';g.beginPath();PATH.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=ac+'55';g.lineWidth=54;g.stroke();g.strokeStyle='#121a22';g.lineWidth=46;g.stroke();g.strokeStyle=ac+'44';g.lineWidth=2;g.setLineDash([12,14]);g.stroke();return c}
+function newGame(){me.n||0;G={hp:100,en:0,score:0,ks:0,at:0,eq:0,state:'quiz',sel:'laser',selT:null,z:[],t:[],fx:[],pj:[],spq:[],L:0,w:0,fl:0};show('game');$('#hn').textContent=me.n;
+$('#tb').innerHTML='';for(let k in TT){let b=document.createElement('button');b.dataset.k=k;b.innerHTML=`${TT[k].i} ${TT[k].n}<br><small>${TT[k].c}⚡</small>`;b.onclick=()=>{G.sel=k;G.selT=null;info()};$('#tb').appendChild(b)}
+nova('Dr. Nova: Siap, ilmuwan? Jawab soal, kumpulkan Energy, bangun tower!');startLevel(0);raf=requestAnimationFrame(loop)}
+const nova=t=>$('#nv').textContent=t;
+function startLevel(L){G.L=L;G.w=0;G.z=[];G.t=[];G.fx=[];G.pj=[];G.spq=[];G.selT=null;G.en+=L?80:120;G.state='quiz';info();modal(`<h2>LEVEL ${L+1}: ${LV[L].n}</h2><p>🧪 <b>Dr. Nova:</b> ${LV[L].s}</p><p><small>Zed 🧟 biasa • Mutant X 👾 kuat • Bio Titan 💀 boss terakhir</small></p><button class="btn" id="ok">MULAI ▶</button>`);$('#ok').onclick=()=>{hm();nextWave()}}
+function wl(L,w){let n=5+2*w+3*L,a=[];for(let i=0;i<n;i++)a.push(L==0?(w>=3&&i%5==4?'mut':'zed'):(i%(4-L)==3-L?'mut':'zed'));if(L==2&&w==4)a.push('boss');return a}
+function nextWave(){G.state='quiz';let[f,ds]=GQ[G.L];modal('');rq($('#mc'),f(ds[G.w]),`Level ${G.L+1} • Wave ${G.w+1}/5 • 🧪 ${TIP[G.L]}`,ok=>{hm();if(ok){G.en+=60;G.score+=100;nova('Dr. Nova: Benar! +60 Energy. Bangun atau upgrade tower!')}else{nova('Dr. Nova: Salah! 3 zombie ekstra menyerbu. Perkuat pertahanan!')}
+G.spq=wl(G.L,G.w);if(!ok)for(let i=0;i<3;i++)G.spq.push('zed');G.spT=1.5;G.state='run'})}
+function spawn(k){let T=ZT[k],h=T.hp*LV[G.L].hp*(k=='zed'?1+G.w*.1:1);G.z.push({k,hp:h,mx:h,d:0,sl:0,id:++uid});if(k=='boss')nova('⚠ Dr. Nova: BIO TITAN muncul! Fokuskan semua tower!')}
+function loop(t){if(!G)return;let dt=Math.min(.05,(t-(G.last||t))/1000);G.last=t;G.at+=dt;if(G.state=='run'&&!G.paused)upd(dt);if(G&&G.state!='end'){draw();hud()}raf=requestAnimationFrame(loop)}
+function upd(dt){if(G.eq>0)G.eq-=dt;if(G.fl>0)G.fl-=dt;
+if(G.spq.length){G.spT-=dt;if(G.spT<=0){G.spT=1.1/(1+G.L*.15);spawn(G.spq.shift())}}
+G.z.forEach(z=>{let T=ZT[z.k];z.sl-=dt;z.d+=T.sp*LV[G.L].sp*(z.sl>0?.5:1)*dt;if(z.d>=LEN){z.dead=1;G.hp-=T.dm;G.fl=.4;sfx('hit')}});
+G.t.forEach(t=>tw(t,dt));
+G.pj.forEach(p=>{if(p.tg.hp>0){let q=pos(p.tg.d);p.ex=q[0];p.ey=q[1]}let dx=p.ex-p.x,dy=p.ey-p.y,d=Math.hypot(dx,dy);if(d<10){p.done=1;G.z.forEach(z=>{let q=pos(z.d);if(Math.hypot(q[0]-p.ex,q[1]-p.ey)<55)z.hp-=p.dm});G.fx.push({ring:[p.ex,p.ey,55],c:'#ff5a2e',l:.35});boom(p.ex,p.ey,'#ffb02e',10);sfx('boom')}else{p.x+=dx/d*340*dt;p.y+=dy/d*340*dt}});
+G.pj=G.pj.filter(p=>!p.done);
+G.z=G.z.filter(z=>{if(z.dead)return false;if(z.hp<=0){let T=ZT[z.k],p=pos(z.d);G.en+=T.rw;G.score+=10;G.ks++;boom(p[0],p[1],T.col,8);sfx('boom');return false}return true});
+G.fx.forEach(f=>{f.l-=dt;if(f.pt){f.x+=f.vx*dt;f.y+=f.vy*dt}if(f.tx)f.y-=24*dt});G.fx=G.fx.filter(f=>f.l>0);
+if(G.hp<=0){G.hp=0;return fin(0)}
+if(!G.spq.length&&!G.z.length){G.w++;if(G.w<5){G.state='quiz';nova(`Dr. Nova: Wave ${G.w} selesai! Siap untuk wave berikutnya?`);nextWave()}else levelDone()}}
+function boom(x,y,c,n){for(let i=0;i<n;i++)G.fx.push({x,y,vx:(Math.random()-.5)*190,vy:(Math.random()-.5)*190,c,l:.5,pt:1})}
+const rng=t=>TT[t.k].r+12*(t.lv-1);
+function tw(t,dt){let T=TT[t.k],lv=t.lv;t.cd-=dt;if(t.k=='res'){if(t.cd<=0){t.cd=4;let e=8*lv;G.en+=e;G.fx.push({x:t.x-8,y:t.y-24,tx:'+'+e,l:1,c:T.col})}return}
+let r=rng(t),dm=T.d*(1+.6*(lv-1)),best=null,bd=-1;G.z.forEach(z=>{if(z.hp>0){let p=pos(z.d);if(Math.hypot(p[0]-t.x,p[1]-t.y)<=r&&z.d>bd){bd=z.d;best=z}}});if(!best)return;let p=pos(best.d);t.a=Math.atan2(p[1]-t.y,p[0]-t.x);if(t.cd>0)return;t.cd=T.cd*Math.pow(.9,lv-1);
+if(t.k=='laser'){best.hp-=dm;G.fx.push({ln:[t.x,t.y,p[0],p[1]],c:T.col,l:.12});sfx('laser')}
+else if(t.k=='freeze'){G.z.forEach(z=>{let q=pos(z.d);if(Math.hypot(q[0]-t.x,q[1]-t.y)<=r){z.sl=1.5+.5*lv;z.hp-=dm}});G.fx.push({ring:[t.x,t.y,r],c:T.col,l:.35});sfx('frz')}
+else G.pj.push({x:t.x,y:t.y,tg:best,dm,ex:p[0],ey:p[1]})}
+function levelDone(){G.state='quiz';G.score+=200;P.g=Math.max(P.g||0,G.L+1);LS('slp',P);if(G.L<2){modal(`<h2>✅ LEVEL ${G.L+1} SELESAI!</h2><p>Bonus skor +200. 🧪 Dr. Nova: Hebat! Tapi virus makin ganas di ruangan berikutnya.</p><button class="btn" id="ok">LEVEL BERIKUTNYA ▶</button>`);$('#ok').onclick=()=>{hm();startLevel(G.L+1)}}else fin(1)}
+function fin(win){let g=G;if(win)g.score+=g.hp*10;LB.push({n:me.n,k:me.k,s:g.score,d:new Date().toLocaleDateString('id-ID')});LB.sort((a,b)=>b.s-a.s);LB=LB.slice(0,10);LS('slb',LB);LS('slp',P);
+$('#end').innerHTML=(win?`<div class="title">🏆 LABORATORIUM SELAMAT!</div><div class="card"><p>🧪 <b>Dr. Nova:</b> Luar biasa, ${me.n.replace(/</g,'&lt;')}! Bio Titan tumbang dan wabah berhenti berkat Suku Banyak.</p>`:`<div class="title"><span class="red">☣ GAME OVER</span></div><div class="card"><p>🧪 <b>Dr. Nova:</b> Health Base habis, inti lab jatuh. Pelajari lagi materinya dan coba lagi!</p>`)+`<h2>Skor: ${g.score}</h2><p>Zombie dikalahkan: ${g.ks}${win?' • Sisa Health Base: '+g.hp+'%':''}</p></div><button class="btn" onclick="newGame()">🔁 MAIN LAGI</button><button class="btn b" onclick="${win?"go('refl')":"go('materi')"}">${win?'💭 ISI REFLEKSI':'📚 BACA MATERI'}</button><button class="btn b" onclick="go('lb')">🏆 LEADERBOARD</button><button class="btn r" onclick="show('menu')">MENU</button>`;show('end')}
+function info(){if(!G)return;let t=G.selT,h;if(t){let T=TT[t.k],c=Math.round(T.c*.8*t.lv);h=`<b>${T.i} ${T.n} Lv${t.lv}</b> — ${t.k=='res'?'+'+8*t.lv+' Energy / 4 detik':`Damage ${Math.round(T.d*(1+.6*(t.lv-1)))} • Jangkauan ${rng(t)}`}<br>`+(t.lv<3?`<button class="btn" onclick="upg()">⬆ UPGRADE (${c}⚡)</button>`:'<b>LEVEL MAKS</b> ')+`<button class="btn r" onclick="sell()">JUAL (+${Math.floor(t.sp*.5)}⚡)</button>`}else h=`Pilih tower, lalu ketuk lingkaran putus-putus di peta. Ketuk tower untuk upgrade.<br><small>${TT[G.sel].ds}</small>`;$('#info').innerHTML=h}
+function upg(){let t=G.selT;if(!t||t.lv>=3)return;let c=Math.round(TT[t.k].c*.8*t.lv);if(G.en<c){nova('Dr. Nova: Energy kurang untuk upgrade. Jawab soal energi!');sfx('bad');return}G.en-=c;t.lv++;t.sp+=c;sfx('ok');info()}
+function sell(){let t=G.selT;if(!t)return;G.en+=Math.floor(t.sp*.5);G.t=G.t.filter(x=>x!==t);G.selT=null;info()}
+cv.onpointerdown=e=>{if(!G||G.paused)return;let r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height,i=PADS.findIndex(p=>Math.hypot(p[0]-x,p[1]-y)<32);if(i<0){G.selT=null;return info()}
+let t=G.t.find(t=>t.p==i);if(t){G.selT=t;return info()}let T=TT[G.sel];if(G.en<T.c){nova('Dr. Nova: Energy kurang! Jawab soal untuk mendapat Energy.');sfx('bad');return}
+G.en-=T.c;G.t.push({p:i,x:PADS[i][0],y:PADS[i][1],k:G.sel,lv:1,cd:0,a:0,sp:T.c});G.selT=null;sfx('ok');info()};
+$('#eq').onclick=()=>{if(!G||G.state!='run'||G.paused||G.eq>0)return;G.state='quiz';modal('');let f=pick(GQ)[0];rq($('#mc'),f(R(1,4)),'💡 Soal Energi • benar +40 Energy, salah −5% Health',ok=>{hm();if(ok){G.en+=40;G.score+=50}else{G.hp-=5;G.fl=.3}G.eq=15;G.state='run'})};
+$('#pz').onclick=()=>{if(!G||G.state!='run'||G.paused)return;G.paused=true;modal('<h2>⏸ GAME DIJEDA</h2><button class="btn" id="rs">▶ LANJUTKAN</button><button class="btn r" onclick="show(\'menu\')">KELUAR KE MENU</button>');$('#rs').onclick=()=>{hm();G.paused=false}};
+$('#sn').onclick=()=>{snd=!snd;$('#sn').textContent=snd?'🔊 SUARA':'🔇 SENYAP'};$('#qt').onclick=()=>show('menu');
+function hud(){$('#hl').textContent=G.L+1;$('#hw').textContent=Math.min(G.w+1,5);$('#hz').textContent=G.z.length+G.spq.length;$('#he').textContent=Math.floor(G.en);$('#hs').textContent=G.score;let h=Math.max(0,G.hp);$('#hbar').style.width=h+'%';$('#hbar').style.background=h>60?'#1f9d55':h>30?'#c9a21a':'#ff2e4d';$('#htx').textContent='HEALTH BASE '+h+'%';document.body.classList.toggle('low',h<40);
+document.querySelectorAll('#tb button').forEach(b=>{b.classList.toggle('sel',G.sel==b.dataset.k);b.classList.toggle('dis',G.en<TT[b.dataset.k].c)});$('#eq').textContent=G.eq>0?`💡 SOAL ENERGI (${Math.ceil(G.eq)}s)`:'💡 SOAL ENERGI'}
+function draw(){cx.drawImage(BG[G.L]||(BG[G.L]=mkbg(G.L)),0,0);let a=.1+.1*Math.sin(G.at*4)+(G.hp<40?.1:0);
+[0,W].forEach(x=>{let g=cx.createRadialGradient(x,0,0,x,0,320);g.addColorStop(0,`rgba(255,0,40,${a})`);g.addColorStop(1,'rgba(255,0,40,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)});
+let cc=G.hp>60?'#39ff88':G.hp>30?'#ffd93a':'#ff2e4d',pl=1+.1*Math.sin(G.at*5);cx.fillStyle=cc+'33';cx.strokeStyle=cc;cx.lineWidth=3;cx.beginPath();cx.arc(925,330,36*pl,0,7);cx.fill();cx.stroke();cx.fillStyle=cc;cx.beginPath();cx.arc(925,330,14,0,7);cx.fill();cx.font='bold 11px monospace';cx.textAlign='center';cx.fillText('CORE',925,383);
+PADS.forEach((p,i)=>{if(!G.t.some(t=>t.p==i)){cx.strokeStyle='#39ff8899';cx.lineWidth=2;cx.setLineDash([5,4]);cx.beginPath();cx.arc(p[0],p[1],24,0,7);cx.stroke();cx.setLineDash([])}});
+G.t.forEach(t=>{let T=TT[t.k];cx.save();cx.translate(t.x,t.y);cx.fillStyle='#101a22';cx.strokeStyle=T.col;cx.lineWidth=3;cx.beginPath();cx.arc(0,0,21,0,7);cx.fill();cx.stroke();
+if(t.k=='res'){cx.fillStyle=T.col;cx.globalAlpha=.6+.4*Math.sin(G.at*3);cx.fillRect(-4,-12,8,24);cx.fillRect(-12,-4,24,8)}else{cx.rotate(t.a);cx.fillStyle=T.col;cx.fillRect(0,t.k=='plasma'?-5:-3,t.k=='plasma'?28:24,t.k=='plasma'?10:6);cx.beginPath();cx.arc(0,0,9,0,7);cx.fill()}cx.restore();
+cx.fillStyle=T.col;for(let i=0;i<t.lv;i++)cx.fillRect(t.x-11+i*8,t.y+25,6,4);if(t===G.selT){cx.strokeStyle='#fff7';cx.lineWidth=1;cx.beginPath();cx.arc(t.x,t.y,rng(t),0,7);cx.stroke()}});
+G.z.forEach(z=>{let p=pos(z.d),T=ZT[z.k],s=T.sz,w=Math.sin(G.at*7+z.id)*3;cx.save();cx.translate(p[0],p[1]+w*.3);cx.rotate(p[2]);cx.fillStyle=z.sl>0?'#58b8e8':T.col;cx.strokeStyle=cx.fillStyle;cx.lineWidth=4;cx.beginPath();cx.moveTo(s*.5,-s*.5);cx.lineTo(s*1.5,-s*.5+w);cx.moveTo(s*.5,s*.5);cx.lineTo(s*1.5,s*.5-w);cx.stroke();cx.beginPath();cx.arc(0,0,s,0,7);cx.fill();
+cx.fillStyle='#f22';cx.fillRect(s*.4,-s*.45,4,4);cx.fillRect(s*.4,s*.2,4,4);if(z.k=='boss'){cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,s*.6,0,7);cx.stroke()}cx.restore();
+cx.fillStyle='#000a';cx.fillRect(p[0]-15,p[1]-s-11,30,4);cx.fillStyle=z.hp/z.mx>.4?'#39ff88':'#ff2e4d';cx.fillRect(p[0]-15,p[1]-s-11,30*Math.max(0,z.hp/z.mx),4)});
+G.pj.forEach(p=>{cx.fillStyle='#ffb02e';cx.shadowColor='#ff5a2e';cx.shadowBlur=12;cx.beginPath();cx.arc(p.x,p.y,6,0,7);cx.fill();cx.shadowBlur=0});
+G.fx.forEach(f=>{cx.globalAlpha=Math.min(1,f.l*3);if(f.ln){cx.strokeStyle=f.c;cx.lineWidth=3;cx.shadowColor=f.c;cx.shadowBlur=10;cx.beginPath();cx.moveTo(f.ln[0],f.ln[1]);cx.lineTo(f.ln[2],f.ln[3]);cx.stroke();cx.shadowBlur=0}else if(f.ring){cx.strokeStyle=f.c;cx.lineWidth=3;cx.beginPath();cx.arc(f.ring[0],f.ring[1],f.ring[2]*(1.2-f.l),0,7);cx.stroke()}else if(f.tx){cx.fillStyle=f.c;cx.font='bold 16px monospace';cx.fillText(f.tx,f.x+8,f.y)}else{cx.fillStyle=f.c;cx.fillRect(f.x,f.y,4,4)}cx.globalAlpha=1});
+if(G.fl>0){cx.fillStyle=`rgba(255,0,30,${G.fl*.6})`;cx.fillRect(0,0,W,H)}}
+</script></body></html>
